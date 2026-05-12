@@ -1,0 +1,16 @@
+[Unit]
+Description=StockiFY Backup API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stockify-server
+ExecStart=/usr/bin/python3 -m uvicorn main:app --host 0.0.0.0 --port 8001
+Restart=always
+RestartSec=5
+Environment=STOCKIFY_API_KEY=your-api-key-here
+Environment=STOCKIFY_BACKUP_DIR=/var/stockify/backups
+Environment=STOCKIFY_MAX_BACKUPS=10
+
+[Install]
+WantedBy=multi-user.target
